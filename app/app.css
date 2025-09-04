@@ -13,3 +13,7 @@ body {
     color-scheme: dark;
   }
 }
+
+.sectionTitle{
+  @apply text-3xl font-bold text-white mb-2
+}
