@@ -6,4 +6,5 @@ export default [
   route("contact", "routes/contact/index.tsx"),
   route("projects", "routes/projects/index.tsx"),
   route("blog", "routes/blog/index.tsx"),
+  route("contact", "routes/contact/index.tsx"),
 ] satisfies RouteConfig;

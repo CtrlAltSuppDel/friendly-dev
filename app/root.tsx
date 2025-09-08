@@ -9,6 +9,7 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import Navbar from "./components/Navbar";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -40,7 +41,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <main className="max-w-6xl mx-auto px-6 my-8">{children}</main>
+        <div className="relative min-h-screen overflow-hidden">
+          <Navbar />
+
+          {/* Background blur circle */}
+          <div className="absolute w-1/2 h-full bg-linear-to-r from-[#070913] to-[#0f122f] blur-3xl rounded-full -left-40"></div>
+
+          {/* Background blur circle */}
+          <div className="absolute w-1/2 h-full bg-radial from-[#211f4e]/30 to-dark/10 blur-3xl rounded-full -right-40"></div>
+
+          <main className="relative max-w-6xl mx-auto px-6 my-8">
+            {children}
+          </main>
+        </div>
+
         <ScrollRestoration />
         <Scripts />
       </body>

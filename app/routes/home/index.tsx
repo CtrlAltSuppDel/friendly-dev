@@ -8,9 +8,5 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
-  return (
-    <section>
-      <h2 className="sectionTitle">My app</h2>
-    </section>
-  );
+  return <section></section>;
 }

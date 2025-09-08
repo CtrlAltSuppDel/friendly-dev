@@ -1,19 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --color-dark: #090b1f;
+  --color-primary: #48244c;
+  --color-accent: #789be0;
 }
 
 html,
 body {
-  @apply bg-white dark:bg-gray-950;
+  @apply bg-dark;
 
   @media (prefers-color-scheme: dark) {
     color-scheme: dark;
   }
 }
 
-.sectionTitle{
-  @apply text-3xl font-bold text-white mb-2
+.sectionTitle {
+  @apply text-3xl font-bold text-white mb-2;
+}
+
+section {
+  @apply mt-20;
+}
+
+.link-base {
+  @apply px-4 py-1 text-sm;
+}
+
+.link-hover {
+  @apply transition-colors duration-300 rounded-full hover:text-accent;
+}
+
+.link-active {
+  @apply bg-primary rounded-full;
 }
