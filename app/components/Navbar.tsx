@@ -33,7 +33,7 @@ const Navbar = () => {
   };
 
   return (
-    <>
+    <div className="sticky top-8 z-50">
       {/* Phone Menu */}
       <div className="md:hidden mx-6 top-12 my-8 py-4 flex flex-col">
         <div className="flex justify-end items-center relative ">
@@ -83,7 +83,7 @@ const Navbar = () => {
           </NavLink>
         ))}
       </div>
-    </>
+    </div>
   );
 };
 

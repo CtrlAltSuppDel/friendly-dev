@@ -38,3 +38,11 @@ section {
 .link-active {
   @apply bg-primary rounded-full;
 }
+
+.btn-primary {
+  @apply bg-primary rounded-full md:px-4 py-2 text-white font-bold hover:bg-primary/80 hover:cursor-pointer transition ease-in-out md:text-lg text-sm p-2;
+}
+
+.btn-secondary {
+  @apply border border-accent rounded-full md:px-4 py-2 text-white font-bold hover:bg-accent/80 hover:cursor-pointer transition ease-in-out md:text-lg text-sm p-2;
+}
