@@ -2,8 +2,8 @@ import { NavLink } from "react-router";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[calc(100vh-400px)] flex items-center justify-center">
-      <div className="flex flex-col h-full justify-center gap-2 lg:w-[50vw] w-[100vw]">
+    <div className="w-[70%] mx-auto min-h-[calc(100vh-200px)] flex items-center relative z-40">
+      <div className="flex flex-col h-full justify-center gap-2 w-[100vw]">
         <h1 className="text-5xl md:text-7xl font-bold ">I'm Daniel</h1>
         <p className="text-lg md:text-xl font-medium">Software Engineer</p>
         <p className="text-sm md:text-lg font-light italic text-left">
@@ -19,7 +19,7 @@ const Hero = () => {
         </div>
       </div>
       <div className="w-1/2"></div>
-    </section>
+    </div>
   );
 };
 
