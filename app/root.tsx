@@ -44,12 +44,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Navbar />
         <div className="relative min-h-screen overflow-hidden">
           {/* Background blur circle */}
-          <div className="absolute w-1/2 h-full bg-linear-to-r from-[#070913] to-[#0f122f] blur-3xl rounded-full -left-40 "></div>
-
+          <div className="absolute w-1/2 h-full bg-linear-to-r from-[#070913] to-[#0f122f] blur-3xl rounded-full -left-40"></div>
           {/* Background blur circle */}
           <div className="absolute w-1/2 h-full bg-radial from-[#211f4e]/30 to-dark/10 blur-xl rounded-full -right-40 "></div>
-
-          <main>{children}</main>
+          <main className="relative z-10">{children}</main>
         </div>
 
         <ScrollRestoration />

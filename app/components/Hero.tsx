@@ -18,7 +18,7 @@ const Hero = () => {
           </NavLink>
         </div>
       </div>
-      <div className="w-1/2"></div>
+      <div className="hidden md:w-1/2"></div>
     </div>
   );
 };
