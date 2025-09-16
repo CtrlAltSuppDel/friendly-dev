@@ -1,5 +1,7 @@
 import Hero from "~/components/Hero";
 import type { Route } from "./+types/index";
+import type { Project } from "~/types";
+import FeaturedProjects from "~/components/home/FeaturedProjects";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -8,6 +10,39 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export default function Home() {
-  return <>Home Page</>;
+export async function loader({
+  request,
+}: Route.LoaderArgs): Promise<{ projects: Project[]; error?: string }> {
+  try {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/projects`);
+
+    if (!res.ok) {
+      return {
+        projects: [],
+        error: `Server responded with ${res.status} : ${res.statusText}`,
+      };
+    }
+
+    const data: Project[] = await res.json();
+
+    return {
+      projects: data,
+    };
+  } catch (error: any) {
+    console.log(error.message);
+    return {
+      projects: [],
+      error: "Could not Reach Project Server. Please try again later.",
+    };
+  }
+}
+
+export default function Home({ loaderData }: Route.ComponentProps) {
+  const { projects, error } = loaderData;
+
+  return (
+    <>
+      <FeaturedProjects projects={projects} />
+    </>
+  );
 }

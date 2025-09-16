@@ -50,7 +50,7 @@ const ProjectDetails = ({ loaderData }: Route.ComponentProps) => {
         onClick={() => navigate(-1)}
         className="flex items-center text-blue-400 hover:text-blue-500 mb-6 transition gap-4 hover:cursor-pointer"
       >
-        <FaArrowLeft /> <span className="inline-block">Back To Projects</span>
+        <FaArrowLeft /> <span className="inline-block">Back</span>
       </button>
       <div className="grid gap-8 items-start md:grid-cols-2">
         <div>
