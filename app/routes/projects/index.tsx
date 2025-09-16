@@ -13,7 +13,7 @@ export async function loader({ request }: Route.LoaderArgs): Promise<{
   currentCategory?: string;
 }> {
   try {
-    const res = await fetch("http://localhost:8000/projects");
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/projects`);
     const url = new URL(request.url);
     const page = Number(url.searchParams.get("page") ?? 1);
     const category = url.searchParams.get("category") || "All";

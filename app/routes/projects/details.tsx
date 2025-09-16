@@ -1,17 +1,18 @@
 import type { Project } from "~/types";
 import type { Route } from "./+types/details";
 import TextIcon from "~/components/projects/details/TextIcon";
-import { IoPersonSharp } from "react-icons/io5";
 import { PiStackOverflowLogoThin } from "react-icons/pi";
 import { FaArrowLeft, FaExternalLinkAlt, FaReact } from "react-icons/fa";
-import { useNavigate } from "react-router";
+import { data, useNavigate } from "react-router";
 
 export async function clientLoader({
   request,
   params,
 }: Route.ClientLoaderArgs): Promise<{ data?: Project; error?: String }> {
   try {
-    const res = await fetch(`http://localhost:8000/projects/${params.id}`);
+    const res = await fetch(
+      `${import.meta.env.VITE_API_URL}/projects/${params.id}`
+    );
 
     if (!res.ok) {
       return {
