@@ -1,12 +1,24 @@
 import ProjectCard from "~/components/projects/ProjectCard";
 import type { Route } from "./+types";
 import type { Project } from "~/types";
+import Pagination from "~/components/projects/controls/Pagination";
+import CategoriesFilter from "~/components/projects/controls/CategoriesFilter";
+import Controls from "~/components/projects/controls/Controls";
 
-export async function loader({
-  request,
-}: Route.LoaderArgs): Promise<{ projects: Project[]; error?: string }> {
+export async function loader({ request }: Route.LoaderArgs): Promise<{
+  projects: Project[];
+  error?: string;
+  totalPages?: number;
+  currentPage?: number;
+  categories?: string[];
+  currentCategory?: string;
+}> {
   try {
     const res = await fetch("http://localhost:8000/projects");
+    const url = new URL(request.url);
+    const page = Number(url.searchParams.get("page") ?? 1);
+    const category = url.searchParams.get("category") || "All";
+    const take = 2;
 
     if (!res.ok) {
       return {
@@ -15,8 +27,27 @@ export async function loader({
       };
     }
 
-    const data = await res.json();
-    return { projects: data };
+    const data: Project[] = await res.json();
+    const categories = [
+      "All",
+      ...new Set(data.map((element) => element.category)),
+    ];
+    const skip = take * (page - 1);
+
+    const filteredProjects =
+      category === "All"
+        ? data
+        : data.filter((project) => project.category === category);
+    const paginatedProjects = filteredProjects.slice(skip, skip + take);
+    const totalPages = Math.ceil(filteredProjects.length / take);
+
+    return {
+      projects: paginatedProjects,
+      totalPages,
+      currentPage: page,
+      categories,
+      currentCategory: category,
+    };
   } catch (error: any) {
     console.log(error.message);
     return {
@@ -27,17 +58,34 @@ export async function loader({
 }
 
 const ProjectsPage = ({ loaderData }: Route.ComponentProps) => {
-  const { projects, error } = loaderData;
+  const {
+    projects,
+    error,
+    totalPages,
+    currentPage,
+    categories,
+    currentCategory,
+  } = loaderData;
+
   return (
     <>
       <h2 className="sectionTitle">Projects</h2>
       {error ? (
         <p className="text-red-500 mt-4">{error}</p>
       ) : (
-        <div className="grid sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-12 mt-8">
-          {projects.map((project) => (
-            <ProjectCard project={project} key={project.id} />
-          ))}
+        <div className="">
+          <Controls
+            categories={categories}
+            currentCategory={currentCategory}
+            currentPage={currentPage}
+            totalPages={totalPages}
+          />
+
+          <div className="grid sm:grid-cols-[repeat(auto-fit,minmax(300px,300px))] gap-12 mt-8">
+            {projects.map((project) => (
+              <ProjectCard project={project} key={project.id} />
+            ))}
+          </div>
         </div>
       )}
     </>

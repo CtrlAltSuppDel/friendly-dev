@@ -4,7 +4,7 @@ import TextIcon from "~/components/projects/details/TextIcon";
 import { IoPersonSharp } from "react-icons/io5";
 import { PiStackOverflowLogoThin } from "react-icons/pi";
 import { FaArrowLeft, FaExternalLinkAlt, FaReact } from "react-icons/fa";
-import { Link } from "react-router";
+import { useNavigate } from "react-router";
 
 export async function clientLoader({
   request,
@@ -37,6 +37,7 @@ export function HydrateFallback() {
 
 const ProjectDetails = ({ loaderData }: Route.ComponentProps) => {
   const { data: project, error } = loaderData;
+  const navigate = useNavigate();
 
   if (error || !project) {
     return <p className="text-red-500 mt-4">{error}</p>;
@@ -44,12 +45,12 @@ const ProjectDetails = ({ loaderData }: Route.ComponentProps) => {
 
   return (
     <>
-      <Link
-        to="/projects"
-        className="flex items-center text-blue-400 hover:text-blue-500 mb-6 transition gap-4"
+      <button
+        onClick={() => navigate(-1)}
+        className="flex items-center text-blue-400 hover:text-blue-500 mb-6 transition gap-4 hover:cursor-pointer"
       >
         <FaArrowLeft /> <span className="inline-block">Back To Projects</span>
-      </Link>
+      </button>
       <div className="grid gap-8 items-start md:grid-cols-2">
         <div>
           <img
