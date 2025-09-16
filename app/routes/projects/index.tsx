@@ -1,9 +1,8 @@
 import ProjectCard from "~/components/projects/ProjectCard";
 import type { Route } from "./+types";
 import type { Project } from "~/types";
-import Pagination from "~/components/projects/controls/Pagination";
-import CategoriesFilter from "~/components/projects/controls/CategoriesFilter";
 import Controls from "~/components/projects/controls/Controls";
+import { AnimatePresence, motion } from "motion/react";
 
 export async function loader({ request }: Route.LoaderArgs): Promise<{
   projects: Project[];
@@ -81,11 +80,18 @@ const ProjectsPage = ({ loaderData }: Route.ComponentProps) => {
             totalPages={totalPages}
           />
 
-          <div className="grid sm:grid-cols-[repeat(auto-fit,minmax(300px,300px))] gap-12 mt-8">
-            {projects.map((project) => (
-              <ProjectCard project={project} key={project.id} />
-            ))}
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              layout
+              className="grid sm:grid-cols-[repeat(auto-fit,minmax(300px,300px))] gap-12 mt-8"
+            >
+              {projects.map((project) => (
+                <motion.div key={project.id} layout>
+                  <ProjectCard project={project} />
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
       )}
     </>
