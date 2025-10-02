@@ -1,3 +1,4 @@
+import { Input } from "app/components/ui/input";
 const ContactPage = () => {
   return (
     <>

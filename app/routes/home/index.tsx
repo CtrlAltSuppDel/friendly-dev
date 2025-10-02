@@ -2,6 +2,7 @@ import Hero from "~/components/Hero";
 import type { Route } from "./+types/index";
 import type { Project } from "~/types";
 import FeaturedProjects from "~/components/home/FeaturedProjects";
+import AboutPreview from "~/components/about/AboutPreview";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -43,6 +44,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <FeaturedProjects projects={projects} />
+      <AboutPreview />
     </>
   );
 }
