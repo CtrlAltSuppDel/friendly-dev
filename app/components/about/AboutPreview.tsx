@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 const AboutPreview = () => {
   return (
-    <section className="my-12 p-10 flex flex-col md:flex-row items-center gap-8 bg-dark rounded-full">
+    <section className="my-12 p-10 flex flex-col md:flex-row items-center gap-8 bg-mydark md:rounded-full">
       <img
         src="/images/lost.jpg"
         alt="profile"

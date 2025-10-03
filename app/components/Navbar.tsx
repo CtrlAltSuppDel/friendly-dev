@@ -46,7 +46,7 @@ const Navbar = () => {
             </button>
             {isMenuOpen && (
               <div className="">
-                <div className="flex flex-col gap-4 text-white px-4 py-4 bg-dark/80 rounded-2xl font-bold">
+                <div className="flex flex-col gap-4 text-white px-4 py-4 bg-mydark/80 rounded-2xl font-bold">
                   {links.map((link) => (
                     <NavLink
                       to={link.to}
@@ -69,7 +69,7 @@ const Navbar = () => {
       {/* Desktop Menu */}
       <div
         className="md:flex justify-between items-center text-white 
-  mx-auto my-8 px-16 py-4 w-fit gap-12 font-bold text-sm hidden bg-dark rounded-full"
+  mx-auto my-8 px-16 py-4 w-fit gap-12 font-bold text-sm hidden bg-mydark rounded-full"
       >
         {links.map((link) => (
           <NavLink
