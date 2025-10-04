@@ -2,9 +2,9 @@ import { Outlet } from "react-router";
 
 const MainLayout = () => {
   return (
-    <section className="relative md:w-[70%] mx-auto">
+    <div className="w-[70%] mx-auto">
       <Outlet />
-    </section>
+    </div>
   );
 };
 

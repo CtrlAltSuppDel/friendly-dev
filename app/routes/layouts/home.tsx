@@ -4,9 +4,9 @@ const HomeLayout = () => {
   return (
     <>
       <Hero />
-      <section className="relative w-[70%] mx-auto">
+      <div className="w-[70%] mx-auto space-y-80 mb-12">
         <Outlet />
-      </section>
+      </div>
     </>
   );
 };

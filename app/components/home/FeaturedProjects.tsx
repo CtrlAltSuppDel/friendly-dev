@@ -13,7 +13,7 @@ const FeaturedProjects = ({
     .filter((project) => project.featured)
     .slice(0, count);
   return (
-    <div className="">
+    <section className="flex flex-col justify-center items-center">
       <h2 className="sectionTitle">Featured Projects</h2>
       <AnimatePresence mode="wait">
         <motion.div layout className="grid sm:grid-cols-2 gap-12 mt-8 mb-8">
@@ -24,7 +24,7 @@ const FeaturedProjects = ({
           ))}
         </motion.div>
       </AnimatePresence>
-    </div>
+    </section>
   );
 };
 

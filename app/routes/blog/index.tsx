@@ -35,12 +35,14 @@ const BlogPage = ({ loaderData }: Route.ComponentProps) => {
 
   console.log(posts);
   return (
-    <div className="max-w-3xl mx-auto mt-10 p-8">
-      <h2 className="text-3xl text-white font-bold mb-8">Blog page</h2>
-      <div className="flex flex-col gap-4">
-        {posts.map((post) => (
-          <PostCard post={post} key={post.slug} />
-        ))}
+    <div className="pt-28 w-1/2">
+      <div className="py-8">
+        <h2 className="text-3xl text-white font-bold mb-8">Blog page</h2>
+        <div className="flex flex-col gap-4">
+          {posts.map((post) => (
+            <PostCard post={post} key={post.slug} />
+          ))}
+        </div>
       </div>
     </div>
   );

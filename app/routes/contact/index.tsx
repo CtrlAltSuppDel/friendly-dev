@@ -44,7 +44,7 @@ export default function ContactPage({ actionData }: Route.ComponentProps) {
   const errors = actionData?.errors || {};
 
   return (
-    <Form method="post">
+    <Form method="post" className="pt-28">
       <div className="flex flex-col gap-12 justify-center2 bg-mydark p-8 rounded-lg">
         <h2 className="font-bold text-3xl text-center">Contact Me !</h2>
 

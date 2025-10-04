@@ -42,7 +42,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <Navbar />
-        <div className="relative min-h-screen overflow-hidden">
+
+        <div className="relative w-full min-h-screen overflow-hidden">
           {/* Background blur circle */}
           <div className="absolute w-1/2 h-full bg-linear-to-r from-[#070913] to-[#0f122f] blur-3xl rounded-full -left-40"></div>
           {/* Background blur circle */}

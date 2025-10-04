@@ -67,7 +67,7 @@ const ProjectsPage = ({ loaderData }: Route.ComponentProps) => {
   } = loaderData;
 
   return (
-    <>
+    <div className="pt-28">
       <h2 className="sectionTitle">Projects</h2>
       {error ? (
         <p className="text-red-500 mt-4">{error}</p>
@@ -94,7 +94,7 @@ const ProjectsPage = ({ loaderData }: Route.ComponentProps) => {
           </AnimatePresence>
         </div>
       )}
-    </>
+    </div>
   );
 };
 

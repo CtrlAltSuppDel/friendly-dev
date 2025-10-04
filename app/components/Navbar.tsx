@@ -33,9 +33,9 @@ const Navbar = () => {
   };
 
   return (
-    <div className="sticky top-8 z-50">
+    <div className="fixed z-50 top-0 left-0 w-full">
       {/* Phone Menu */}
-      <div className="md:hidden mx-6 top-12 my-8 py-4 flex flex-col">
+      <div className="relative md:hidden mx-6 top-12 my-8 py-4 flex flex-col">
         <div className="flex justify-end items-center relative ">
           <div className="flex flex-col justify-center items-end gap-4 absolute top-3 z-20">
             <button

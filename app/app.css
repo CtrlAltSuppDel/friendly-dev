@@ -27,7 +27,7 @@ body {
 }
 
 section {
-  @apply mt-20;
+  @apply mt-12;
 }
 
 .link-base {
