@@ -9,10 +9,10 @@ export type Project = {
   featured: boolean;
 };
 
-export type Posts = {
+export type PostMeta = {
   id: string;
   slug: string;
   title: string;
   excerpt: string;
-  date: string;
+  date: Date;
 };
